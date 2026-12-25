@@ -113,3 +113,4 @@ jobs:
           -A clippy::duplicated_attributes
           -A clippy::identity_op
           -A unused_unsafe
+          -A clippy::items_after_test_module

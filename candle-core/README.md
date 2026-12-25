@@ -26,6 +26,8 @@ the same as with upstream candle.
   `candle-metal-kernels` 0.11.0 (the Metal feature gives a wrong gradient for expand followed
   by reshape, as in grouped-query attention). 0.11.2 requires `candle-metal-kernels` 0.11.1,
   the upstream release with the fix.
+- 0.11.3 reads `.npz` and PyTorch files with `zip` 9. `zip` 8 has published security
+  advisories and no patched 8.x release.
 
 ## License
 

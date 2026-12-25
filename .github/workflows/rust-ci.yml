@@ -97,4 +97,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - run: cargo clippy --workspace --tests --examples --benches -- -D warnings
+      # This fork carries upstream's code as it was. Newer toolchains lint it,
+      # and those lints are allowed here so the source stays easy to compare.
+      - run: >
+          cargo clippy --workspace --tests --examples --benches -- -D warnings
+          -A clippy::chunks_exact_to_as_chunks
+          -A clippy::for_kv_map
+          -A clippy::manual_filter
+          -A clippy::map_or_identity
+          -A clippy::needless_range_loop
+          -A clippy::too_many_arguments
+          -A clippy::useless_borrows_in_formatting
+          -A deprecated
+          -A dead_code

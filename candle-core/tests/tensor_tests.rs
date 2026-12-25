@@ -433,9 +433,17 @@ fn sum_high_rank(device: &Device) -> Result<()> {
         device,
     )?;
     let var = candle_core::Var::from_tensor(&base)?;
-    let loss = var.as_tensor().expand((a, b, c, d, e))?.contiguous()?.sum_all()?;
+    let loss = var
+        .as_tensor()
+        .expand((a, b, c, d, e))?
+        .contiguous()?
+        .sum_all()?;
     let grads = loss.backward()?;
-    let g = grads.get(var.as_tensor()).unwrap().flatten_all()?.to_vec1::<f32>()?;
+    let g = grads
+        .get(var.as_tensor())
+        .unwrap()
+        .flatten_all()?
+        .to_vec1::<f32>()?;
     assert!(g.iter().all(|v| *v == c as f32), "expand gradient: {g:?}");
     Ok(())
 }
@@ -1754,7 +1762,12 @@ test_device!(broadcast, broadcast_cpu, broadcast_gpu, broadcast_metal);
 test_device!(slice_set, ss_cpu, ss_gpu, ss_metal);
 test_device!(cat, cat_cpu, cat_gpu, cat_metal);
 test_device!(sum, sum_cpu, sum_gpu, sum_metal);
-test_device!(sum_high_rank, sum_high_rank_cpu, sum_high_rank_gpu, sum_high_rank_metal);
+test_device!(
+    sum_high_rank,
+    sum_high_rank_cpu,
+    sum_high_rank_gpu,
+    sum_high_rank_metal
+);
 test_device!(min, min_cpu, min_gpu, min_metal);
 test_device!(max, max_cpu, max_gpu, max_metal);
 test_device!(argmax, argmax_cpu, argmax_gpu, argmax_metal);

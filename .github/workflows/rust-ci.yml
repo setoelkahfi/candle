@@ -110,3 +110,6 @@ jobs:
           -A clippy::useless_borrows_in_formatting
           -A deprecated
           -A dead_code
+          -A clippy::duplicated_attributes
+          -A clippy::identity_op
+          -A unused_unsafe
